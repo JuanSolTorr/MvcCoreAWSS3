@@ -1,0 +1,19 @@
+﻿@model List<string>
+
+<h1>AWS Files S3</h1>
+
+<p><a asp-controller="AwsFiles" asp-action="UploadFile" class="btn btn-warning">Upload Files</a></p>
+
+@if (Model != null)
+{
+    @foreach (string fileName in Model)
+    {
+        <div class="card" style="width: 18rem">
+            <img src="https://bucket-core-jst.s3.us-east-1.amazonaws.com/@fileName" class="card-img-top" alt="..." />
+            <div class="card-body">
+                <h5 class="card-title">@fileName</h5>
+                <a asp-controller="AwsFiles" asp-action="DeleteFile" asp-route-fileName="@fileName" class="btn btn-danger">Delete</a>
+            </div>
+        </div>
+    }
+}
