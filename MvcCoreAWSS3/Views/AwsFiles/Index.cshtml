@@ -1,19 +1,42 @@
 ﻿@model List<string>
 
-<h1>AWS Files S3</h1>
+@{
+    string bucketUrl = configuration.GetValue<string>("AWS:BucketUrl");
+}
 
-<p><a asp-controller="AwsFiles" asp-action="UploadFile" class="btn btn-warning">Upload Files</a></p>
+<div class="page-hero">
+    <div>
+        <h1 class="page-title">AWS Files S3</h1>
+        <p class="page-subtitle">Manage and preview your S3 objects in a clean, modern layout.</p>
+    </div>
+    <a asp-controller="AwsFiles" asp-action="UploadFile" class="btn btn-accent">Upload Files</a>
+</div>
+
+@if (ViewData["MENSAJE"] != null)
+{
+    <div class="alert alert-info mb-4">@ViewData["MENSAJE"]</div>
+}
 
 @if (Model != null)
 {
-    @foreach (string fileName in Model)
-    {
-        <div class="card" style="width: 18rem">
-            <img src="https://bucket-core-jst.s3.us-east-1.amazonaws.com/@fileName" class="card-img-top" alt="..." />
-            <div class="card-body">
-                <h5 class="card-title">@fileName</h5>
-                <a asp-controller="AwsFiles" asp-action="DeleteFile" asp-route-fileName="@fileName" class="btn btn-danger">Delete</a>
+    <div class="card-grid">
+        @foreach (string fileName in Model)
+        {
+            <div class="card file-card">
+                <img src="@bucketUrl@fileName" class="card-img-top" alt="@fileName" />
+                <div class="card-body">
+                    <h5 class="card-title">@fileName</h5>
+                    <a asp-controller="AwsFiles" asp-action="DeleteFile" asp-route-fileName="@fileName" class="btn btn-outline-danger btn-sm">Delete</a>
+                    <a asp-controller="AwsFiles" asp-action="PrivateFile" asp-route-filename="@fileName" class="btn btn-warning">Private file</a>
+                </div>
             </div>
-        </div>
-    }
+        }
+    </div>
+}
+else
+{
+    <div class="empty-state">
+        <h4>No files yet</h4>
+        <p>Upload your first file to see it listed here.</p>
+    </div>
 }
